@@ -22,8 +22,8 @@ jobs:
 
       - name: Render video
         run: |
-          npx remotion render Main out/video.mp4 \
-            --concurrency=4 \
+          npx remotion render src/index.ts WinterDocumentary out/video.mp4 \
+            --concurrency=2 \
             --x264-preset=veryfast \
             --gl=swangle
 
