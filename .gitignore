@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Rendered videos
+out/
+renders/
+
+# Build files
+dist/
+build/
+
+# Cache
+.cache/
+.remotion/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+proof/
+proof/
+out/

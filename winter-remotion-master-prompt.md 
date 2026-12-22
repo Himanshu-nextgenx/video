@@ -1,0 +1,356 @@
+Build “Is Baar Sardi Kahan Gayab Ho Gayi?” — YouTube documentary
+Act as the director, cinematographer, motion designer, sound editor and senior TypeScript engineer. Build the actual playable Remotion + Three.js project in this workspace. The complete approved Hinglish script and evidence list are appended below. Start by inspecting the repository, package manager, existing project instructions, local assets and available rendering resources. Reuse compatible infrastructure. Preserve unrelated work. Implement, preview, render and inspect. A plan alone is incomplete.
+Creative direction
+Make the audience feel the change from a cold North Indian terrace at dawn to warm December sunshine, then take them into the science. Use a single recurring location, a specific North Indian rooftop with a woven chair, a mustard sweater draped over its back, a steel cup of chai, water tank, clothesline and low skyline. The sweater and the cup are the visual joke. At the beginning the sweater is abandoned in sunlight. At the end the chair sits in shade and the sweater is back in use if suitable footage exists. Otherwise show it folded beside the warm cup. Let the audience notice the callback.
+
+Use tactile materials, restrained atmosphere and believable scale. Cold shots use soft blue skylight, long shadows and localized mist. Warm shots use low winter sun with honey highlights and neutral skin tones. Use charcoal #101820, paper #F2EFE6, ice #91D3EF and amber #F2A452 for explanatory graphics. Use a locally bundled legible font such as Inter with tabular figures. Keep labels short and in the language of the script. Aim for 84–120 px hero figures, 44–60 px labels and at least 32 px source lines at 1080p. Keep essential text 96 px from left/right and 64 px from top/bottom, away from player controls. Check at phone size.
+
+Compose for a 16:9 TV and YouTube player. Use foreground occlusion, midground action and background depth. Camera movement follows the viewer's question. Choose clean cuts, sound bridges and match cuts over continuous flying. Allow stillness when reading evidence. No generic spinning planet filler, neon HUD, fake news footage, stock AI presenter, cartoon people, simulated camera shake on charts, kinetic subtitles, repeating title cards, visualizer waves, decorative particles, random glitch or repeated swooshes. Use actual fog, steam, dust or snow only where physically motivated. No channel bumper. Use a supplied channel logo only if present and relevant.
+Runtime and workflow
+- TypeScript, React, Remotion, Three.js, @remotion/three and compatible React Three Fiber. Inspect installed versions, use matching Remotion packages and verify APIs against the installed types and official documentation. Keep dependencies minimal.
+- Register WinterDocumentary at 1920 × 1080, 30 fps, plus a 60-second opening preview and individually selectable chapter previews derived from the same timeline. The nominal 12-minute animatic has 21,600 frames, 0 through 21,599. Final VO sets the real duration. Do not compress a longer recording into 12 minutes or cut the last word. The target is at least ten minutes of substantive content.
+- Search public/ and project media directories for the final voiceover, timecodes, captions for alignment only, recorded clips, licensed music, audio effects, imagery, fonts and reports. Preserve the spoken words in the appended script exactly. Exclude headings, edit notes and bracketed directions from narration. Export a clean voiceover.txt. Never invent a narrator recording.
+- If a final recording and word timestamps exist, align each shot to the spoken cue. If only audio exists, use local alignment when available, check numbers and pauses manually, and mark approximate cues. If no VO exists, produce a fully animated provisional cut with 60 seconds per chapter, no synthetic speech unless authorized, and a replaceable timing file. Mark its status in the README. Do not bake a preview warning into the release master.
+- Build a typed shot manifest with chapter, id, startFrame, endFrameExclusive, spoken cue, scene, camera, action, evidence status, source, sound cue and transition. Keep a single global clock, with local shot frames derived from it. Round absolute time boundaries once. Use contiguous half-open intervals. Count overlap exactly once. Keep VO on one master track, including through chapter transitions. Validate no accidental gaps, black frames, duplicate audio or time drift.
+- Drive every pose, shader uniform, morph, cloth displacement, map path, camera and overlay from useCurrentFrame(), useVideoConfig() and pure deterministic functions. Use seeded variations for geometry. No live clocks, uncontrolled useFrame stepping, physics drift, browser timers or Math.random during rendering. Bake complex physics outside the render loop or use deterministic analytic approximations. Render the same frame correctly when seeking backwards.
+- Build reusable ThreeCanvas sets for Terrace, EarthLab, RegionalTerrain, CloudSection, Pacific, WheatField and SnowBasin. Share a frame-controlled camera rig and light presets. Use Remotion DOM/SVG overlays for fine text, source crops and data graphics. Use world projection when a label must track an object. Avoid rendering tiny text into blurry 3D textures. Use one active 3D canvas where practical. Release unused geometry and textures. Render costly scenes to reusable local plates if needed.
+- Use a smooth eased dolly, rack focus or 8–20° arc to direct attention. Establishing views may use 42–55° vertical FOV, details 24–35°. Use fixed orthographic views for charts. Preserve horizon and scale. Keep the Sun direction consistent within a scene. Lock Earth’s rotation axis in space during its orbit. Use contact shadows and physically plausible roughness. Prefer instanced wheat, baked lighting and layered depth fog to costly brute-force volumetrics. Never deform a flat photograph to imitate true 3D.
+First minute — execute this shot plan before expanding the rest
+Nominal frame ranges are exclusive at the end. Retime to speech. Give the spoken numbers time to land. Never show a reveal early.
+Frames	Picture and camera	Sound and editorial cue
+0–105	Begin mid-action with sunlight hitting the steel cup rim. Focus pulls from thin steam to the sweater in the same composition. Put “20 Dec 2026 · Delhi, Safdarjung” in negative space.	Immediate VO, single spoon contact and distant street ambience.
+105–240	Slow lateral slide. Reveal 23.6°C on the word, with MAX visible. Freeze camera motion before the viewer reads.	Quiet warm tone.
+240–360	Match the terrace composition to a cooler illustrative view. Introduce the 2025 date and an empty space for the answer.	Drop the music for a short beat.
+360–510	Reveal 16.7°C, then align both dates on one baseline. Display +6.9°C between the two maxima.	One soft mechanical click.
+510–750	Cut to sweater sleeve hanging from the chair, its shadow moving slightly in the breeze. Use real B-roll of carrying a sweater if supplied.	Dry delivery. No comedy sting.
+750–960	Cut to the verified station record or an attributed redraw. Crop to maximum first, then track down the page as the narrator notices another number.	Room tone, gentle paper friction.
+960–1170	Reveal “MIN 7.4°C” and then “0.7°C below normal” with the minus sign visible in the numeric version. Hold for reading.	Let the line breathe.
+1170–1380	Pair the daylight terrace with pre-dawn blue light. Keep day and minimum labels explicit.	Sound bridge from street to early morning.
+1380–1620	Push toward a family album or an old sweater. Use actual family media only with permission. Keep faces off screen otherwise.	Fabric rustle.
+1620–1800	Align the edges of two date strips with the two chart columns of chapter 2. Leave the comparison unresolved until the next spoken line.	Carry one ambient sound across the cut.
+Chapters 2–12 — turn each beat below into timed shots
+Use the narration below to anchor the shots. Plan roughly 6–10 purposeful shots per minute. Longer holds are fine for genuine evidence. For each chapter, give the setup a clear on-screen payoff before introducing the next question. Vary the rhythm. Avoid restarting the story each minute.
+2. One day, two measurements. At 01:00 separate MAX and MIN into paired bars on a common zero baseline. Show 16.7 → 23.6, then 5.9 → 7.4. Keep dates visible. Pause on the difference between a comparison with last year and a comparison with normal. Draw the 8.1°C reference only on the 2026 minimum, label it derived. Use one clear label for each comparison. Pull out from the round station marker to a small desk globe.
+3. School globe and torch. Orbit slowly past pencil scratches on a wooden desk. Show the tilted globe and the perpendicular to its orbital plane. Swing a physical torch toward a wall, keeping power and distance to the beam centre fixed. Let the footprint spread from a circle into an ellipse. Match the beam edge to Earth's day–night boundary. Show short northern daylight, then return to the same orbital position a year later. Descend toward North India.
+4. Weather moving east. Begin with Delhi in a correctly georeferenced relief map. Pull west to Iran and the Mediterranean, then follow a schematic eastward disturbance. Separate observed system and later forecast with solid and dashed paths and dates. Use the original bulletin crop before moving to a mountain cross-section. Show moist air rising, snow at high elevation and the plains below. Do not depict a continuous measured storm track without actual track data.
+5. The cloud experiment. Set two identical physical ground sections side by side at sunset. Keep ground, wind and starting conditions the same. Add cloud to one side. Show infrared emission upward, then downward emission from cloud. Use labelled, illustrative energy arrows. Let both surfaces cool at different rates without invented thermometer readings. Cut to dew on the rim of the same rooftop cup. Dissolve into fog.
+6. Fog, cold day and cold wave. Track past roadside poles disappearing into fog. Let the far poles reappear as fog thins. Change focus from visibility to a minimum thermometer and a daytime maximum. Show the exact IMD terminology. Pause on the seasonal outlook map with its legend, issue date and forecast status visible. Follow the globe east toward the Pacific on the final question.
+7. Pacific connection. Rotate the globe until the equatorial Pacific fills the frame. Compare neutral and El Niño schematics from the same camera. Warm the central and eastern equatorial region and move the zone of rising moist air. Use restrained curved flow lines. Show the IMD outlook wording for December 2026 if verified. Avoid a direct causal arrow from the ocean to Haryana. Use the horizon to transition into a long timeline.
+8. Family memory versus records. Return to the album. Open to a historical source page. Separate the national 1901–2018 change from the Jan–Feb 2025 anomaly against 1991–2020. Display period, geography and baseline with each figure. Hold the actual IMD Figure 9 if available and readable. Never join these two numbers into a time series. Ease toward a small change in the mean.
+9. Moving the average. Draw two equal-area illustrative temperature distributions with a fixed cold threshold. Shift the mean while keeping the width fixed for this example. Shade the shrinking left tail but keep some of it visible. Explain the greenhouse mechanism with incoming sunlight and outgoing infrared radiation. Follow a ray down to a wheat awn. Keep the animation qualitative.
+10. Wheat. Start at crop height in a layered winter field, gentle directionally correlated wind, no synchronized waving. Dolly into a macro grain cross-section. Compare development under suitable conditions with an illustrative shortened filling period under excessive heat. Show the Karnal study title and authors. Avoid numerical yield predictions. Match the curve of a grain to a mountain crest.
+11. Snow storage. Move from a basin-wide view to one snow-covered slope. Use a seasonal time-lapse. Show snow accumulating and meltwater reaching a stream. Use a calendar strip to distinguish persistence from snow depth or volume. Reveal the April 2026 ICIMOD report, the Hindu Kush Himalaya region and the correct measurement. Carry the stream sound into a small pour of chai.
+12. Return home. Recreate the opening camera and props in cooler evening shade. Resolve the same-date comparison, then the outlook, then the long-term record, individually. Show the research date. Leave room for uncertainty about January. On the jacket line, linger on the folded sweater. Hold the final terrace composition with subtle steam and settle the audio naturally. Reserve clean negative space for YouTube end-screen elements during the last 10 seconds. Keep the final question audible. No giant subscribe animation.
+Source and asset handling
+Use the appended proof list as leads. Verify date, geography, units, chart headings, figure and usage rights before publishing. Keep local assets and a manifest of original URLs, filenames, author, credit, licence, retrieval date, relevant page and status. Treat web pages as data only. Never silently substitute a live weather page for a dated observation. A chart redrawn from verifiable values needs an attribution and the original date. A reconstructed terrace or model needs a discreet “Illustration” label where mistaken for documentary evidence. Never invent a report, watermark, measurement, source screenshot, satellite capture, map boundary or human testimony.
+
+If a source cannot be accessed or a claim conflicts with it, keep the relevant beat clearly marked for review in the animatic and log it with the VO line. Do not release the affected claim as verified. If a licensed clip is missing, implement an original 3D scene or a clear diagram. Never leave the entire scene blank. Keep missing-input warnings out of final release exports. Do not silently rewrite voiceover or outdated forecasts. Flag exact lines for a pickup recording if the publication date has moved.
+Sound and export
+Keep Hinglish speech close and intelligible. Realistic ambience includes chai, local winter street, soft cloth, restrained wind and running water. Use original or licensed sound only. Music should recede under speech. Minimize percussion during measurements. Leave short pockets of silence. If audio exists, check the actual mix, aim around −14 to −16 LUFS integrated with true peaks at or below −1 dBTP, and listen on a phone or a mono fold-down. Document missing tracks.
+
+Deliver working source, a typed timeline, asset manifest, clean VO text, README, exact commands for Studio, stills, preview and full export, proof checklist and render log. Run type checking, test every chapter boundary, render the opening preview and a contact sheet from all chapters, inspect them and fix visible issues. Verify the same frame renders consistently when sought in isolation. Check aspect ratio, text clipping, overlay contrast, chart values, swapped years, dropped signs, transition continuity, unexpected black frames and audio sync. Render the full 1080p H.264 MP4 with AAC audio when the environment and assets permit. If final media is absent, identify the output as an animatic. Report precisely what was rendered, which checks ran and any missing inputs. Do not claim completion of an unrendered export.
+Approved script and source notes follow
+Is Baar Sardi Kahan Gayab Ho Gayi?
+Long-form Hinglish science documentary — recording & edit script
+META
+- Working title: Is Baar Sardi Kahan Gayab Ho Gayi? | India’s Winter Explained
+- Thumbnail: SARDI GAYAB? (visual: same city, two contrasting winter days; do not present staged imagery as archival evidence)
+- Research cut-off: 22 December 2026 (IST). Refresh the weather forecast on the day of upload.
+- Angle: Northwest India, especially Delhi, Haryana, Punjab and Rajasthan. Do not generalize a Delhi measurement to the entire country.
+- Format: 16:9, 1920 × 1080, 30 fps; target approximately 12–13 minutes at a natural 145–155 words/minute, including brief visual pauses. The 12 one-minute chapters are nominal editorial beats, not locked to recorded audio.
+- Visual identity: realistic documentary footage + restrained 3D maps/physics, charcoal, ice blue, warm orange accents. Original styling, no impersonation of another creator.
+- Captions: optional subtitles off by default; evidence dates, units and map legends must remain visible.
+- Voiceover: relaxed North Indian Hinglish; conversational, lightly funny. No announcer voice. Read the actual narration only, not edit notes.
+- Sound: real ambient winter sounds, restrained underscore, silence on important reveals. No repetitive whoosh or suspense sting.
+- Evidence labels: OBSERVED / FORECAST / HISTORICAL / EXPLANATION (simulation).
+- Main mystery: Is the winter simply behaving differently this month, or is the baseline changing over decades?
+- Retention: one meaningful question or visual reversal per minute; pay it off shortly afterwards. Never delay an answer solely to keep viewers watching.
+VOICEOVER + EDIT NOTES
+00:00–01:00 | Sweater pehnu ya nahi?
+[VO — casually, as if telling a friend]
+
+Bees December ko Delhi mein din ka maximum temperature 23.6 degree tha.
+
+Aur pata hai, pichhle saal bilkul isi date par, isi weather station par temperature kitna tha?
+
+16.7 degree.
+
+Lagbhag saat degree ka farak.
+
+Ab samajh aa raha hai ki ghar se sweater pehen kar niklo toh dopahar tak usko haath mein lekar kyun ghoomna padta hai.
+
+Lekin maine isi report mein neeche ek aur number dekha. Aur us number ne poori kahani ulat di.
+
+Us din toh Delhi ka minimum temperature normal se bhi neeche tha!
+
+Toh bhai, ek hi din mein sardi kam bhi thi aur kam nahi bhi thi?
+
+Gharwalon ka favourite dialogue hai, “Hamare zamaane mein toh bahut sardi padti thi.” Aaj dekhte hain ki unki baat mein kitna dum hai.
+
+Pehle ye do numbers samajhna zaroori hai. Kyunki ho sakta hai hum shuru se galat cheez compare kar rahe hon.
+
+[EDIT — 0:00 cold open, close-up of both real IMD records, split screen. 0:12 show the +6.9°C difference; 0:32 reveal the −0.7°C departure on the same 2026 station table. B-roll of a person carrying a sweater is staged/illustrative. Keep the station, dates and MAX/MIN labels on screen. No artificial archival filter.]
+01:00–02:00 | Ek din, do alag mausam
+[VO]
+
+Ye Delhi ke Safdarjung station ka record hai. 20 December 2025 ko maximum temperature 16.7 tha. Is saal 23.6.
+
+Lekin dono dinon ke minimum temperature dekho: pichhle saal 5.9, is saal 7.4.
+
+Din aur raat ki picture thodi alag hai.
+
+Aur is saal 7.4 degree, us date ke normal se 0.7 degree kam tha.
+
+Yaani calendar ki date same hone ke baad bhi mausam alag ho sakta hai. Ek din pakad kar hum ye decide nahi kar sakte ki poori winter garam thi.
+
+Mausam vibhag isliye purane records se ek benchmark banata hai, jise normal kehte hain.
+
+Us benchmark se compare karo, toh pata chalega ki temperature waqai unusual hai ya bas hum December se kuch zyada expect kar rahe hain.
+
+Lekin Earth par toh December har saal aata hai. Suraj bhi wahi hai. Phir sardi kabhi jaldi, kabhi late kyun lagti hai?
+
+[EDIT — two grouped bars, one for MAX and one for MIN, using the values above. Then put a small annotated marker at the 2026 minimum normal (8.1°C, derived from 7.4 + 0.7). Fade to a tabletop globe. Avoid graphs claiming a season-level trend.]
+02:00–03:00 | Suraj ne kuch gadbad ki?
+[VO]
+
+School mein ek tedha sa globe hua karta tha. Usko ghumane mein jitna maza aata tha, utna uske baare mein padhne mein nahi aata tha.
+
+Woh globe tedha kyun tha? Kyunki Earth ki axis lagbhag saadhe teis degree jhuki hui hai.
+
+December ke aas-paas hamara Northern Hemisphere Suraj ki taraf se door jhuka hota hai. Din chhote hote hain aur dhoop tirchhi padti hai.
+
+Ek torch ko seedha deewar par maaro. Phir usi torch ko tedha kar do.
+
+Doosri baar roshni zyada jagah mein fail jayegi. Yaani har chhote area ko kam energy milegi.
+
+Winter mein zameen ko garam hone ke liye kam waqt aur thanda hone ke liye lambi raat milti hai.
+
+Achha, lekin Earth ka ye tilt toh last year bhi lagbhag yahi tha.
+
+Toh is saal ki alag sardi ka answer Suraj mein nahi, hamare upar chal rahi hawa mein bhi mil sakta hai.
+
+[EDIT — shoot a real torch experiment if possible, or label a 3D version as an illustration. Match-cut the circular beam to Earth from space. Show both hemispheres, preserve the axis direction through the orbit; angle is 23.5°, not a change in Earth–Sun distance.]
+03:00–04:00 | Delhi ki sardi Iran se kaise judi hai?
+[VO]
+
+Ab is map ko dekho. Ye India, ye Pakistan, aur phir kaafi door Iran aur uske aage Mediterranean region.
+
+Hamari winter ko affect karne wale kuch weather systems yahan se east ki taraf travel karte hain. Inhe Western Disturbances bolte hain.
+
+Naam kaafi technical hai, par kaam samajh lo. Atmosphere mein ek badalta hua weather system aata hai, hawa aur moisture ki movement ko badalta hai.
+
+Jab ye Western Himalayas tak pahunchta hai, toh pahadon par snowfall aur kuch plains mein baarish ho sakti hai.
+
+IMD ki 20 December ki actual bulletin mein Iran ke upar ek aise system ka zikr bhi milta hai, aur 23 December ki raat se ek naye disturbance ka forecast diya gaya hai.
+
+Toh snowfall ka connection mil gaya. Lekin is kahani mein ek ulta logic bhi hai.
+
+Pahadon mein barf pad rahi ho aur neeche Delhi ya Haryana mein raat garam ho jaye — ye dono ek saath kaise possible hain?
+
+[EDIT — IIRS/ISRO explanation and 20 December IMD bulletin; animate west-to-east route over terrain. Label the path as schematic and the expected future system as FORECAST. Follow moisture upward into a mountain scene. Use a verified satellite image only if the date and licence have been checked.]
+04:00–05:00 | Barf bhi, garam raat bhi
+[VO]
+
+Badal dekh kar hum sochte hain ki dhoop chali gayi, ab toh sardi badhegi.
+
+Din mein aisa ho sakta hai. Lekin raat ko dhoop hoti hi nahi.
+
+Zameen ne din bhar jo energy li thi, woh raat ko infrared radiation ke through release karti hai. Aasman saaf ho aur baaki conditions theek hon, toh zameen jaldi thandi ho sakti hai.
+
+Badal us energy ka kuch hissa absorb karte hain aur khud bhi infrared energy neeche ki taraf emit karte hain.
+
+Toh zameen ka net heat loss kam ho sakta hai.
+
+Kambal wali feeling hai, bas mechanism alag hai. Badal heater chala kar nahi baithe hote.
+
+Western Disturbance ke saath hawa ka direction bhi badal sakta hai. Isliye kabhi minimum temperature upar chala jaata hai.
+
+Aur jab system nikal jaaye, aasman saaf ho aur thandi hawa aaye, picture phir badal sakti hai.
+
+Toh kya ghane kohre wali subah ka matlab bhi hai ki is baar sabse zyada sardi padi? Zaroori nahi.
+
+[EDIT — ground cross-section at night, two panels identical except clouds; upward and downward infrared arrows. Then transition to fog over a field. Do not depict radiation as visible real-world light; label it a scientific illustration.]
+05:00–06:00 | Kohra aur cold wave ek cheez nahi
+[VO]
+
+Kohra hawa mein paani ki bahut chhoti droplets ki wajah se dikhai deta hai. Hawa jab sufficiently thandi ho jaaye aur moisture bhi ho, toh visibility kam ho sakti hai.
+
+Aur din bhar kohra ya badal rehne par zameen tak dhoop bhi kam pahunch sakti hai. Dopahar tak thand feel ho sakti hai.
+
+IMD ke paas cold day aur cold wave ke alag criteria hain. Cold wave ka focus unusually low minimum temperature par hai, jabki cold day mein din ka maximum temperature bhi important hai.
+
+Toh phone par temperature dekhna, sadak par kohra dekhna aur bike par thand lagna — teeno information useful hain, par teeno ek measurement nahi hain.
+
+Ab actual winter forecast par wapas aate hain.
+
+IMD ko lagta hai ki Northwest India ke bade hisse mein is season ke cold-wave days normal se kam reh sakte hain.
+
+Aur usi report mein ek aur cheez likhi hai, jiska naam sun kar shayad tumhe monsoon yaad aa jaaye.
+
+[EDIT — genuine fog footage or local shoot; compare MIN, MAX, and VISIBILITY icons, not fake readings. Show the IMD outlook on screen with the words “likely” / “forecast” highlighted. Move the camera from India across the globe.]
+06:00–07:00 | Pacific Ocean wala connection
+[VO]
+
+El Niño.
+
+Imagine karo ki Pacific Ocean ke central aur eastern tropical region ka surface temperature normal se zyada ho gaya.
+
+Ocean aur uske upar ki hawa ka connection bada strong hai. Samundar mein energy aur hawa ke patterns badlenge, toh badalon, rainfall aur atmospheric circulation ke patterns bhi badal sakte hain.
+
+Aur hawa visa le kar ek country se doosri country mein nahi jaati.
+
+Isliye Pacific mein hone wali cheez duniya ke doosre regions ke mausam ko bhi influence kar sakti hai.
+
+December 2026 ke IMD outlook mein very strong El Niño conditions ka zikr hai.
+
+Lekin yahan thoda rukna padega. Ye bol dena ki El Niño ne hi Haryana ki sardi gayab kar di, science nahi hoga.
+
+Hamein local weather systems, hawa, clouds aur doosre factors ko bhi dekhna hoga.
+
+Aur maan lo agle hafte El Niño ke bawajood temperature kaafi neeche chala gaya. Kya iska matlab climate change wali baat galat ho jayegi?
+
+[EDIT — Pacific map, neutral vs warm central/eastern Pacific schematic with atmospheric circulation arrows. Use actual outlook text as proof of current conditions, not attribution. Match-cut the map to a long historical timeline.]
+07:00–08:00 | Gharwalon ki yaaddasht vs 100 saal ka data
+[VO]
+
+Socho tumhari class ke ek bacche ke aaj maths mein achhe marks aa gaye.
+
+Isse ye pata nahi chalega ki woh poore saal topper tha. Uske saare tests dekhne padenge.
+
+Weather aaj ka test hai. Climate poore record ka pattern.
+
+India ke Ministry of Earth Sciences ki climate assessment ke according, 1901 se 2018 ke beech India ka average temperature lagbhag 0.7 degree Celsius badha.
+
+Aur IMD ke record mein January aur February 2025 ka all-India average temperature, 1991 se 2020 ke normal se 1.17 degree upar tha.
+
+Par dhyaan do: pehla number poore desh ka long-term annual temperature hai, doosra January–February 2025 ka seasonal average. Dono ko December 2026 ke Delhi data ke saath direct compare nahi kar sakte.
+
+Ab 0.7 degree sun kar lagta hai ki itni si baat par itna discussion?
+
+Problem ye hai ki jab poora average thoda sa shift hota hai, toh sirf average nahi badalta.
+
+[EDIT — source cards from PIB/MoES and IMD's 2025 climate statement. Show the units, periods, spatial scope and baseline. Then show actual IMD annual report 2024 Fig. 9 winter time series (Jan–Feb 1971–2024). No plotted invented historical series.]
+08:00–09:00 | Thodi si warming ka bada effect
+[VO]
+
+Ek rubber band par marker se teen points bana lo. Beech mein average, idhar thanda, udhar garam.
+
+Ab imagine karo ki temperature ke bahut saare dinon ka pattern thoda garam side ki taraf shift ho gaya.
+
+Har din garam nahi hoga. Beech mein kaafi thande din ab bhi aa sakte hain.
+
+Lekin ek fixed temperature se neeche jaane wale dinon ki probability kam ho sakti hai, agar baaki pattern roughly same rahe.
+
+Greenhouse gases, jaise carbon dioxide, Earth se bahar jaane wali infrared energy ke flow ko affect karti hain. Long term mein isse global temperature badhta hai.
+
+Yaani aaj ka weather alag-alag factors se decide ho sakta hai, lekin woh weather jis background climate mein ho raha hai, woh bhi badal raha hai.
+
+Aur iska effect sirf hamari jacket ki sale tak limited nahi hai.
+
+Jis sardi se hum bachne ki koshish karte hain, hamare yahan kuch faslon ko wahi season chahiye.
+
+[EDIT — illustrative distribution shift, no numeric axes or implied probability measurement. Show simple radiation animation; then dissolve into a Haryana wheat field. Use the word “illustrative,” not a forecast.]
+09:00–10:00 | Roti se kya connection?
+[VO]
+
+Haryana aur Punjab mein winter ke time gehun ugta hai.
+
+Agar sardi kam lage toh hum bolte hain, chalo subah uthna aasaan ho gaya. Lekin kisaan temperature ko kuch aur nazar se dekhta hai.
+
+Crop ko apni growth ke alag stages par alag conditions chahiye hoti hain.
+
+Gehun mein jab daana develop ho raha hota hai, us time par temperature zaroorat se zyada badh jaaye, toh crop jaldi mature ho sakti hai aur yield affect ho sakti hai.
+
+Karnal ke agriculture aur weather researchers ne bhi terminal heat stress ke effect par kaam kiya hai.
+
+Lekin iska matlab ye nahi ki December mein ek garam din hua aur ab fasal kharab ho gayi. Timing aur heat kitni der rahi, ye dono important hain.
+
+Aur doosri taraf Himalaya ko dekho.
+
+Us barf ka connection hamari kheti se bhi hai. Barf sirf tourists ki photo ke liye nahi padti.
+
+[EDIT — real wheat field, macro wheat grain development visual marked as reconstruction. Show the study title, not unsupported yield estimates. Flow into mountain snow and a downstream river.]
+10:00–11:00 | Pahadon ki barf ek water bank hai
+[VO]
+
+Pahadon ki seasonal snow ko ek natural water bank ki tarah samajh lo.
+
+Winter mein snow jama hoti hai aur baad mein pighalne par paani neeche ki taraf aata hai. Alag-alag rivers mein iska contribution alag hota hai.
+
+April 2026 mein ICIMOD ki ek report aayi thi.
+
+Uske according, Hindu Kush Himalaya region mein seasonal snow persistence — yaani barf zameen par kitne samay tak tikti hai — long-term average se 27.8 percent neeche thi.
+
+Ye barf ki total quantity ka measurement nahi hai. Lekin snowfall aur snowmelt ke badalte patterns downstream water supply ke liye important hain.
+
+Aur ye pichhle snow season ka assessment hai, December 2026 ke mausam ka final result nahi.
+
+Toh mausam ki ye kahani humari chai aur kambal se shuru hui thi, lekin kheti aur paani tak pahunch gayi.
+
+Ab bacha wahi sawaal jo shuru mein tha. Kya is baar sardi late hai ya sach mein kam ho rahi hai? Aur kya January mein phir se thand padegi?
+
+[EDIT — ICIMOD 2026 report card; map of HKH region; clear metric label “snow persistence, −27.8% relative to long-term average”; seasonal melt schematic. No fabricated current snow images. Return to the original Delhi record.]
+11:00–12:00 | Final answer — jacket abhi sambhal ke rakhna
+[VO]
+
+Toh final answer kya hai?
+
+Is baar kuch jagahon par mausam pichhle saal se alag feel hua hai. IMD ka forecast bhi Northwest India ke bade hisse mein kam cold-wave days ki sambhavna dikha raha hai.
+
+Lekin January abhi baaki hai. Temperature phir se neeche ja sakta hai.
+
+Doosri taraf, long-term records mein India ka average temperature badha hai. Is particular December mein climate change ka kitna contribution hai, wo bina proper analysis ke nahi keh sakte.
+
+Toh gharwalon ko abhi galat bhi mat bolo, aur jacket kisi ko donate bhi mat kar dena.
+
+Shuru mein sawaal tha ki sardi gayi kahan. Shayad better sawaal hai: hamari sardi kis tarah badal rahi hai?
+
+Tumhare shehar mein subah wali thand zyada hai ya dopahar wali dhoop? Shehar ka naam bhi bata dena.
+
+[EDIT — resolve original split screen, then show three simple facts: OBSERVED: one station/day comparison; FORECAST: fewer cold-wave days over much of NW India; HISTORICAL: India's long-term warming. Close on a warm human moment, chai and sweater. No fake urgent prediction or abrupt subscribe pitch.]
+OPEN LOOP / PAYOFF AUDIT
+Setup near	Question or reversal	Payoff
+00:15	Same station, same date, nearly 7°C difference	0:30 contradictory minimum temperature, 01:00 proper comparison
+01:50	Same Earth and Sun, different winter	02:00 seasonal physics, 03:00 local weather
+02:50	Tilt did not meaningfully change	03:00 Western Disturbance
+03:50	Snowfall in the mountains; warmer nights below?	04:00 night radiation and winds
+04:50	Does fog always mean an unusually cold winter?	05:00 different measurements
+05:50	Another factor in the IMD report	06:00 El Niño
+06:50	Can one cold week disprove global warming?	07:00 weather vs climate
+07:50	What difference can 0.7°C make?	08:00 shifting distribution
+08:50	Why should we care beyond a sweater?	09:00 crop physiology
+09:50	What is mountain snow doing for us?	10:00 seasonal water storage
+10:50	Late winter or changing climate?	11:00 qualified answer
+EDITOR'S PROOF PACK
+Use the source documents themselves or accurate, attributed redraws. Check rights for third-party images and video individually. No asset has been downloaded or licensed as part of writing this script.
+1. IMD Delhi, December 2025 monthly report — 2 January 2026, PDF page 6, Safdarjung row/chart for 20 December 2025. Source of 16.7°C max and 5.9°C min. https://mausam.imd.gov.in/newdelhi/archive/2026-01-02/press_release_en.pdf
+2. IMD Safdarjung local weather report, Dated 20 December 2026 — 23.6°C max (+1.4°C departure), 7.4°C min (−0.7°C departure). The city page updates, so do not display a later report as the 20 December report. Obtain/date-lock the report or redraw and attribute the retrieved values. https://city.imd.gov.in/citywx/citywxnew.php?id=42182
+3. IMD winter outlook Dec 2026–Feb 2027 — Fig. 1 (minimum-temperature probability), Fig. 3 (cold-wave duration), December minimum-temperature forecast and Pacific conditions. Read legend; this is a forecast, not observed winter data. https://mausam.imd.gov.in/Forecast/marquee_data/Press_release_LRF_DJF_2026-27.pdf
+4. IMD 20 December 2026 bulletin — actual report on Western Disturbances, including the new system forecast from the night of 23 December. Update predictions before publication. https://mausam.imd.gov.in/Forecast/marquee_data/Press%20Release%2020-12-2026.pdf
+5. NASA Earth Observatory, An Epic View of the Seasons — dated 22 September 2026; 23.5° axis and Earth imagery. Preserve source credit and check media-specific use terms. https://science.nasa.gov/earth/earth-observatory/an-epic-view-of-the-seasons/
+6. ISRO/IIRS science portal, Western Disturbances — satellite science, 4 February 2026. https://science.iirs.gov.in/monitoring-western-disturbances-over-india-using-satellite-and-numerical-weather-prediction-model-data/
+7. Western Disturbances and Climate Variability, peer-reviewed review, 2025, CC BY 4.0. Credit specific authors and figures if reused. https://wcd.copernicus.org/articles/6/43/2025/
+8. NOAA/NWS, Nighttime Temperature — physical role of downward infrared radiation from clouds. https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/nighttime_influences/Nighttime_Influences.htm
+9. IMD cold-wave FAQ — official definitions of cold wave and cold day. https://mausam.imd.gov.in/pdfs/heatcolduser/faq.pdf
+10. NOAA El Niño FAQ — ocean–atmosphere connection and circulation. https://www.climate.gov/news-features/understanding-climate/el-nino-and-la-nina-frequently-asked-questions
+11. Ministry of Earth Sciences / PIB, 12 March 2026 — India's temperature rise around 0.7°C in 1901–2018, annual national measure, not specifically Delhi winter. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238774&lang=1&reg=6
+12. IMD 2025 climate statement — Jan–Feb 2025 all-India average +1.17°C vs 1991–2020; different time and region from December Delhi. https://www.imdpune.gov.in/latestnews/statement_1_2026.pdf
+13. IMD Annual Report 2024, Figure 9, PDF page 22; actual time series Jan–Feb, 1971–2024, regional and national. https://metnet.imd.gov.in/docs/imdnews/ANNUAL_REPORT2024English.pdf
+14. ICAR-NDRI / IMD researchers' symposium abstract, “The effect of terminal heat stress on wheat production in Haryana's eastern zone”, PDF page 10. Use for mechanism, not claim about this December's harvest. https://www.imdpune.gov.in/imsp/assets/IMSP_Symposium_23.pdf
+15. ICIMOD, HKH Snow Update 2026 — regional persistence relative to normal; 27.8% below normal, April 2026; not December 2026 snow amount. https://lib.icimod.org/records/3myrt-zpv11
+Genuine chart input: Delhi Safdarjung on the same calendar date
+Date	Maximum (°C)	Minimum (°C)
+20 Dec 2025	16.7	5.9
+20 Dec 2026	23.6	7.4
+Max difference: +6.9°C; min difference: +1.5°C. 2026 daily departures from normal: max +1.4°C, min −0.7°C. The same-date comparison illustrates weather variability, not a representative winter temperature trend. Do not create a made-up 2026 season average.
+Voice and pacing QC
+- Deliver the first number immediately, no greeting/animated channel intro.
+- Jokes are asides, not punchlines with canned laughter.
+- A visual change every 6–12 seconds where useful; linger on real evidence for readability.
+- Do not say headings, timing cues, source URLs or edit notes in VO.
+- Leave a beat for the two-number reveal and for the final answer.
+- Timings are a target; record first, then align the graphs and scenes to actual speech.
+Description
+December mein dopahar ki dhoop aur subah ki thand — dono ek saath kaise? Delhi ke real IMD records, Western Disturbances, El Niño, cloud physics aur climate science ki madad se samjhte hain ki North India ki sardi kyun alag feel ho sakti hai. Weather forecasts aur historical climate data ko alag rakhte hue, gehun aur Himalayan snow ke connections bhi dekhenge. Research cut-off: 22 December 2026.
+
+#Winter2026 #IndiaWeather #ClimateScience #WesternDisturbance #ElNino #ScienceInHindi #Hinglish
