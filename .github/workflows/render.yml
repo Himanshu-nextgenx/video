@@ -8,6 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -16,19 +22,70 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Render video
+      - name: Render chunk
         run: |
-          npx remotion render src/index.ts WinterDocumentary out/video.mp4 \
+          START=$(( ${{ matrix.chunk }} * 1800 ))
+          END=$(( START + 1799 ))
+          CHUNK=$(printf "%02d" ${{ matrix.chunk }})
+
+          mkdir -p out
+
+          echo "Rendering frames $START to $END"
+
+          npx remotion render src/index.ts WinterDocumentary \
+            out/chunk-${CHUNK}.mp4 \
+            --frames=${START}-${END} \
             --concurrency=2 \
             --x264-preset=veryfast \
             --gl=swangle
 
-      - name: Upload video
+      - name: Upload chunk
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-video
-          path: out/video.mp4
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk-*.mp4
+          retention-days: 2
+          compression-level: 0
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Merge video
+        run: |
+          cd chunks
+
+          for file in chunk-*.mp4; do
+            echo "file '$file'" >> files.txt
+          done
+
+          ffmpeg -f concat -safe 0 \
+            -i files.txt \
+            -c copy \
+            ../WinterDocumentary.mp4
+
+      - name: Upload final video
+        uses: actions/upload-artifact@v4
+        with:
+          name: Final-Winter-Documentary
+          path: WinterDocumentary.mp4
+          retention-days: 7
+          compression-level: 0
